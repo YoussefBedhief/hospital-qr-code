@@ -1,0 +1,21 @@
+CREATE TABLE "administrative_form" (
+	"id" varchar PRIMARY KEY NOT NULL,
+	"dossier_type" varchar,
+	"dossier_action" varchar,
+	"establishment" text,
+	"uh" varchar(3),
+	"service" text,
+	"doctor" text,
+	"care_date" date,
+	"first_name" text,
+	"last_name" text,
+	"birth_date" date,
+	"gender" varchar,
+	"birth_country" text,
+	"birth_city" text,
+	"phone" text,
+	"email" text,
+	"address" text,
+	"social_security_number" text,
+	"coverage_type" text
+);

@@ -1,0 +1,77 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import React from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+
+import { formSchema } from "@/lib/validation";
+import { Button } from "../ui/button";
+
+import AssuranceCard from "./AssuranceCard";
+import DossierCard from "./DossierCard";
+import IdentiteCard from "./IdentiteCard";
+import LieuCard from "./LieuCard";
+import SecuriteCard from "./SecuriteCard";
+
+import { QRCodeCanvas } from "qrcode.react";
+
+type FormValues = z.infer<typeof formSchema>;
+
+export default function FormContainer() {
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {},
+  });
+
+  const [createdId, setCreatedId] = React.useState<string | null>(null);
+
+  const onSubmit = async (data: FormValues) => {
+    const res = await fetch("/api/form", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await res.json();
+
+    setCreatedId(result.id);
+  };
+
+  const qrValue = createdId
+    ? `${window.location.origin}/dossier/${createdId}`
+    : "";
+  console.log({ qrValue });
+  return (
+    <div className="space-y-6">
+      {!createdId && (
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <DossierCard form={form} />
+          <LieuCard form={form} />
+          <IdentiteCard form={form} />
+          <SecuriteCard form={form} />
+          <AssuranceCard form={form} />
+
+          <Button type="submit" className="bg-black text-white px-4 py-2">
+            Envoyer
+          </Button>
+        </form>
+      )}
+
+      {/* QR CODE RESULT */}
+      {createdId && (
+        <div className="flex flex-col items-center gap-4 pt-8">
+          <p className="text-sm text-gray-500">
+            Scanner pour accéder au dossier
+          </p>
+
+          <QRCodeCanvas value={qrValue} size={180} />
+
+          <p className="text-xs text-gray-400">{qrValue}</p>
+        </div>
+      )}
+    </div>
+  );
+}
