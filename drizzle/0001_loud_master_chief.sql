@@ -1,0 +1,1 @@
+ALTER TABLE "administrative_form" RENAME COLUMN "uh" TO "cin";

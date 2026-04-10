@@ -8,6 +8,20 @@
       "when": 1775860312112,
       "tag": "0000_uneven_romulus",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1775862438389,
+      "tag": "0001_loud_master_chief",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1775862516679,
+      "tag": "0002_first_callisto",
+      "breakpoints": true
     }
   ]
 }

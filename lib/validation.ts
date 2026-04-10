@@ -5,7 +5,6 @@ export const formSchema = z.object({
   dossierAction: z.string(),
 
   establishment: z.string(),
-  uh: z.string().max(3),
   service: z.string(),
   doctor: z.string(),
   careDate: z.string(),
@@ -19,6 +18,7 @@ export const formSchema = z.object({
   phone: z.string(),
   email: z.string().email(),
   address: z.string(),
+  cin: z.string().max(8),
 
   socialSecurityNumber: z.string(),
 

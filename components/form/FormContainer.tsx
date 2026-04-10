@@ -21,7 +21,9 @@ type FormValues = z.infer<typeof formSchema>;
 export default function FormContainer() {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: {},
+    defaultValues: {
+      establishment: "CHU LA RABTA",
+    },
   });
 
   const [createdId, setCreatedId] = React.useState<string | null>(null);
@@ -43,7 +45,7 @@ export default function FormContainer() {
   const qrValue = createdId
     ? `${window.location.origin}/dossier/${createdId}`
     : "";
-  console.log({ qrValue });
+  console.log({ qrValue, createdId });
   return (
     <div className="space-y-6">
       {!createdId && (

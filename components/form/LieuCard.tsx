@@ -18,22 +18,14 @@ export default function LieuCard({ form }: any) {
           name="establishment"
           control={form.control}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
+            <Field className="col-span-2" data-invalid={fieldState.invalid}>
               <FieldLabel>Établissement</FieldLabel>
-              <Input required {...field} />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
-
-        {/* UH */}
-        <Controller
-          name="uh"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>UH</FieldLabel>
-              <Input maxLength={3} {...field} />
+              <Input
+                {...field}
+                defaultValue={"CHU LA RABTA"}
+                required
+                value={"CHU LA RABTA"}
+              />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}

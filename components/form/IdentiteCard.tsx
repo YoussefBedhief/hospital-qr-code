@@ -108,6 +108,46 @@ export default function IdentiteCard({ form }: any) {
           )}
         />
 
+        {/* CIN */}
+        <Controller
+          name="cin"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel>CIN</FieldLabel>
+
+              <Input
+                type="text"
+                maxLength={8}
+                value={field.value ?? ""}
+                onChange={(e) => {
+                  const onlyNumbers = e.target.value.replace(/\D/g, "");
+                  field.onChange(onlyNumbers);
+                }}
+              />
+
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+
+        <Controller
+          name="cinFile"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel>Justificatif CIN</FieldLabel>
+
+              <Input
+                type="file"
+                onChange={(e) => field.onChange(e.target.files?.[0] ?? null)}
+              />
+
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+
         {/* TELEPHONE */}
         <Controller
           name="phone"

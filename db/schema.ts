@@ -1,4 +1,4 @@
-import { date, pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { date, pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core";
 
 export const administrativeForm = pgTable("administrative_form", {
   id: varchar("id").primaryKey(),
@@ -7,7 +7,6 @@ export const administrativeForm = pgTable("administrative_form", {
   dossierAction: varchar("dossier_action"),
 
   establishment: text("establishment"),
-  uh: varchar("uh", { length: 3 }),
   service: text("service"),
   doctor: text("doctor"),
   careDate: date("care_date"),
@@ -18,6 +17,7 @@ export const administrativeForm = pgTable("administrative_form", {
   gender: varchar("gender"),
   birthCountry: text("birth_country"),
   birthCity: text("birth_city"),
+  cin: text("cin"),
   phone: text("phone"),
   email: text("email"),
   address: text("address"),
@@ -25,4 +25,7 @@ export const administrativeForm = pgTable("administrative_form", {
   socialSecurityNumber: text("social_security_number"),
 
   coverageType: text("coverage_type"),
+
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });

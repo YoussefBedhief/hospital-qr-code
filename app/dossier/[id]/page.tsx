@@ -49,7 +49,6 @@ export default async function Page({ params }: any) {
         </CardHeader>
         <CardContent className="grid grid-cols-2 gap-4 text-sm">
           <Info label="Établissement" value={form.establishment} />
-          <Info label="UH" value={form.uh} />
           <Info label="Service" value={form.service} />
           <Info label="Médecin" value={form.doctor} />
           <Info label="Date des soins" value={form.careDate} />
@@ -67,6 +66,7 @@ export default async function Page({ params }: any) {
           <Info label="Date de naissance" value={form.birthDate} />
           <Info label="Sexe" value={form.gender} />
           <Info label="Pays" value={form.birthCountry} />
+          <Info label="CIN" value={form.cin} />
           <Info label="Ville" value={form.birthCity} />
           <Info label="Téléphone" value={form.phone} />
           <Info label="Email" value={form.email} />
