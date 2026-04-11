@@ -1,7 +1,18 @@
-import { date, pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core";
+import {
+  date,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  varchar,
+} from "drizzle-orm/pg-core";
+
+export const languageEnum = pgEnum("language", ["fr", "en", "ar"]);
 
 export const administrativeForm = pgTable("administrative_form", {
   id: varchar("id").primaryKey(),
+
+  language: languageEnum("language").default("ar"),
 
   dossierType: varchar("dossier_type"),
   dossierAction: varchar("dossier_action"),

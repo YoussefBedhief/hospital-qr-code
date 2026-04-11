@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useLocale, useTranslations } from "next-intl";
 import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -19,10 +20,14 @@ import { QRCodeCanvas } from "qrcode.react";
 type FormValues = z.infer<typeof formSchema>;
 
 export default function FormContainer() {
+  const t = useTranslations("form");
+  const locale = useLocale();
+
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       establishment: "CHU LA RABTA",
+      language: locale,
     },
   });
 
@@ -31,19 +36,16 @@ export default function FormContainer() {
   const onSubmit = async (data: FormValues) => {
     const res = await fetch("/api/form", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
 
     const result = await res.json();
-
     setCreatedId(result.id);
   };
 
   const qrValue = createdId
-    ? `${window.location.origin}/dossier/${createdId}`
+    ? `${window.location.origin}/${locale}/dossier/${createdId}`
     : "";
 
   return (
@@ -57,20 +59,15 @@ export default function FormContainer() {
           <AssuranceCard form={form} />
 
           <Button type="submit" className="bg-black text-white px-4 py-2">
-            Envoyer
+            {t("submit")}
           </Button>
         </form>
       )}
 
-      {/* QR CODE RESULT */}
       {createdId && (
         <div className="flex flex-col items-center gap-4 pt-8">
-          <p className="text-sm text-gray-500">
-            Scanner pour accéder au dossier
-          </p>
-
+          <p className="text-sm text-gray-500">{t("qr.instruction")}</p>
           <QRCodeCanvas value={qrValue} size={180} />
-
           <p className="text-xs text-gray-400">{qrValue}</p>
         </div>
       )}

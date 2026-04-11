@@ -1,16 +1,17 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { useTranslations } from "next-intl";
 import { Controller } from "react-hook-form";
 import Required from "./Required";
 
 export default function AssuranceCard({ form }: any) {
+  const t = useTranslations("assurance");
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>CNAM / Assurance complémentaire santé</CardTitle>
+        <CardTitle>{t("title")}</CardTitle>
       </CardHeader>
 
       <CardContent>
@@ -20,8 +21,7 @@ export default function AssuranceCard({ form }: any) {
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel>
-                Type de couverture
-                <Required />
+                {t("coverageType.label")} <Required />
               </FieldLabel>
 
               <RadioGroup
@@ -31,22 +31,19 @@ export default function AssuranceCard({ form }: any) {
               >
                 <div className="flex items-center gap-2">
                   <RadioGroupItem value="cnam_and_complementary" />
-                  CNAM + Assurance complémentaire
+                  {t("coverageType.cnam_and_complementary")}
                 </div>
-
                 <div className="flex items-center gap-2">
                   <RadioGroupItem value="cnam_only" />
-                  CNAM uniquement
+                  {t("coverageType.cnam_only")}
                 </div>
-
                 <div className="flex items-center gap-2">
                   <RadioGroupItem value="no_coverage" />
-                  Pas de couverture (reste à charge)
+                  {t("coverageType.no_coverage")}
                 </div>
-
                 <div className="flex items-center gap-2">
                   <RadioGroupItem value="other" />
-                  Autre couverture (militaire, etc.)
+                  {t("coverageType.other")}
                 </div>
               </RadioGroup>
 

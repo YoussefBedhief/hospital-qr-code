@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const formSchema = z.object({
+  language: z.enum(["fr", "en", "ar"]).default("ar"),
   dossierType: z.string(),
   dossierAction: z.string(),
 

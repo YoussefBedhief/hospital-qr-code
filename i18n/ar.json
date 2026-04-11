@@ -1,0 +1,103 @@
+{
+  "form": {
+    "submit": "إرسال",
+    "qr": {
+      "instruction": "امسح للوصول إلى الملف"
+    }
+  },
+  "dossier": {
+    "title": "الملف الإداري",
+    "type": {
+      "label": "أنا أُعِدّ :",
+      "self": "ملفي الخاص",
+      "minor_or_protected": "مريض قاصر / محمي"
+    },
+    "action": {
+      "label": "النوع :",
+      "consultation": "استشارة",
+      "hospitalisation": "دخول المستشفى",
+      "urgences": "طوارئ"
+    }
+  },
+  "lieu": {
+    "title": "المكان والتاريخ",
+    "establishment": "المؤسسة :",
+    "service": "الخدمة",
+    "doctor": "الطبيب",
+    "careDate": "تاريخ العلاج"
+  },
+  "identite": {
+    "title": "هوية المريض ومعلومات الاتصال",
+    "lastName": "اللقب",
+    "firstName": "الاسم",
+    "birthDate": "تاريخ الميلاد",
+    "gender": {
+      "label": "الجنس",
+      "male": "ذكر",
+      "female": "أنثى"
+    },
+    "birthCountry": "بلد الميلاد",
+    "birthCity": "مدينة الميلاد",
+    "cin": "رقم بطاقة الهوية",
+    "cinFile": "وثيقة الهوية",
+    "phone": "الهاتف",
+    "email": "البريد الإلكتروني",
+    "address": "العنوان الرئيسي"
+  },
+  "securite": {
+    "title": "تغطية الضمان الاجتماعي",
+    "number": "رقم الضمان الاجتماعي",
+    "file": "وثيقة إثبات"
+  },
+  "assurance": {
+    "title": "CNAM / التأمين الصحي التكميلي",
+    "coverageType": {
+      "label": "نوع التغطية",
+      "cnam_and_complementary": "CNAM + تأمين تكميلي",
+      "cnam_only": "CNAM فقط",
+      "no_coverage": "بدون تغطية (على نفقته الخاصة)",
+      "other": "تغطية أخرى (عسكري، إلخ)"
+    }
+  },
+  "dossier_detail": {
+    "not_found": "الملف غير موجود",
+    "header": { "title": "ملف المريض" },
+    "admin": {
+      "title": "المعلومات الإدارية",
+      "dossierType": "نوع الملف",
+      "dossierAction": "الإجراء"
+    },
+    "lieu": {
+      "title": "المكان والرعاية",
+      "establishment": "المؤسسة",
+      "service": "الخدمة",
+      "doctor": "الطبيب",
+      "careDate": "تاريخ العلاج"
+    },
+    "identite": {
+      "title": "هوية المريض",
+      "lastName": "اللقب",
+      "firstName": "الاسم",
+      "birthDate": "تاريخ الميلاد",
+      "gender": "الجنس",
+      "birthCountry": "البلد",
+      "cin": "رقم الهوية",
+      "birthCity": "المدينة",
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "address": "العنوان"
+    },
+    "securite": {
+      "title": "الضمان الاجتماعي",
+      "number": "الرقم"
+    },
+    "assurance": {
+      "title": "التغطية الصحية",
+      "coverageType": "نوع التغطية"
+    },
+    "cnam_and_complementary": "CNAM + تأمين تكميلي",
+    "cnam_only": "CNAM فقط",
+    "no_coverage": "بدون تغطية (على نفقته الخاصة)",
+    "other": "تغطية أخرى (عسكري، إلخ)"
+  }
+}

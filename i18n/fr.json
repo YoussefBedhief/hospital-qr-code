@@ -1,0 +1,103 @@
+{
+  "form": {
+    "submit": "Envoyer",
+    "qr": {
+      "instruction": "Scanner pour accéder au dossier"
+    }
+  },
+  "dossier": {
+    "title": "Dossier administratif",
+    "type": {
+      "label": "Je prépare :",
+      "self": "Mon dossier",
+      "minor_or_protected": "Patient mineur / protégé"
+    },
+    "action": {
+      "label": "Type :",
+      "consultation": "Consultation",
+      "hospitalisation": "Hospitalisation",
+      "urgences": "Urgences"
+    }
+  },
+  "lieu": {
+    "title": "Lieu et date",
+    "establishment": "Établissement :",
+    "service": "Service",
+    "doctor": "Médecin",
+    "careDate": "Date des soins"
+  },
+  "identite": {
+    "title": "Identité et coordonnées du patient",
+    "lastName": "Nom",
+    "firstName": "Prénom",
+    "birthDate": "Date de naissance",
+    "gender": {
+      "label": "Sexe",
+      "male": "Homme",
+      "female": "Femme"
+    },
+    "birthCountry": "Pays de naissance",
+    "birthCity": "Ville de naissance",
+    "cin": "CIN",
+    "cinFile": "Justificatif CIN",
+    "phone": "Téléphone",
+    "email": "Email",
+    "address": "Adresse principale"
+  },
+  "securite": {
+    "title": "Couverture sécurité sociale",
+    "number": "Numéro de sécurité sociale",
+    "file": "Justificatif"
+  },
+  "assurance": {
+    "title": "CNAM / Assurance complémentaire santé",
+    "coverageType": {
+      "label": "Type de couverture",
+      "cnam_and_complementary": "CNAM + Assurance complémentaire",
+      "cnam_only": "CNAM uniquement",
+      "no_coverage": "Pas de couverture (reste à charge)",
+      "other": "Autre couverture (militaire, etc.)"
+    }
+  },
+  "dossier_detail": {
+    "not_found": "Formulaire introuvable",
+    "header": { "title": "Dossier patient" },
+    "admin": {
+      "title": "Informations administratives",
+      "dossierType": "Type de dossier",
+      "dossierAction": "Action"
+    },
+    "lieu": {
+      "title": "Lieu et soins",
+      "establishment": "Établissement",
+      "service": "Service",
+      "doctor": "Médecin",
+      "careDate": "Date des soins"
+    },
+    "identite": {
+      "title": "Identité du patient",
+      "lastName": "Nom",
+      "firstName": "Prénom",
+      "birthDate": "Date de naissance",
+      "gender": "Sexe",
+      "birthCountry": "Pays",
+      "cin": "CIN",
+      "birthCity": "Ville",
+      "phone": "Téléphone",
+      "email": "Email",
+      "address": "Adresse"
+    },
+    "securite": {
+      "title": "Sécurité sociale",
+      "number": "Numéro"
+    },
+    "assurance": {
+      "title": "Couverture santé",
+      "coverageType": "Type de couverture"
+    },
+    "cnam_and_complementary": "CNAM + Assurance complémentaire",
+    "cnam_only": "CNAM uniquement",
+    "no_coverage": "Pas de couverture (reste à charge)",
+    "other": "Autre couverture (militaire, etc.)"
+  }
+}

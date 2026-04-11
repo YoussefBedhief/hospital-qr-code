@@ -1,16 +1,17 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-
 import { Input } from "@/components/ui/input";
+import { useTranslations } from "next-intl";
 import { Controller } from "react-hook-form";
 import Required from "./Required";
 
 export default function SecuriteCard({ form }: any) {
+  const t = useTranslations("securite");
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Couverture sécurité sociale</CardTitle>
+        <CardTitle>{t("title")}</CardTitle>
       </CardHeader>
 
       <CardContent className="space-y-4">
@@ -21,8 +22,7 @@ export default function SecuriteCard({ form }: any) {
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel>
-                Numéro de sécurité sociale
-                <Required />
+                {t("number")} <Required />
               </FieldLabel>
               <Input {...field} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -30,19 +30,17 @@ export default function SecuriteCard({ form }: any) {
           )}
         />
 
-        {/* JUSTIFICATIF (FILE) */}
+        {/* JUSTIFICATIF */}
         <Controller
           name="socialSecurityFile"
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Justificatif</FieldLabel>
-
+              <FieldLabel>{t("file")}</FieldLabel>
               <Input
                 type="file"
                 onChange={(e) => field.onChange(e.target.files?.[0] ?? null)}
               />
-
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}

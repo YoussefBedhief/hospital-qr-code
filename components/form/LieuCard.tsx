@@ -1,16 +1,17 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-
 import { Input } from "@/components/ui/input";
+import { useTranslations } from "next-intl";
 import { Controller } from "react-hook-form";
 import Required from "./Required";
 
 export default function LieuCard({ form }: any) {
+  const t = useTranslations("lieu");
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Lieu et date</CardTitle>
+        <CardTitle>{t("title")}</CardTitle>
       </CardHeader>
 
       <CardContent className="gap-4 sm:grid sm:grid-cols-1">
@@ -21,15 +22,10 @@ export default function LieuCard({ form }: any) {
           render={({ field, fieldState }) => (
             <Field className="col-span-2" data-invalid={fieldState.invalid}>
               <FieldLabel>
-                Établissement:
-                <Required />
+                {t("establishment")} <Required />
               </FieldLabel>
-              <Input
-                {...field}
-                defaultValue={"CHU LA RABTA"}
-                required
-                value={"CHU LA RABTA"}
-              />
+              {/* ✅ Suppression du defaultValue et value en dur — géré par useForm */}
+              <Input {...field} readOnly />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
@@ -41,7 +37,7 @@ export default function LieuCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Service</FieldLabel>
+              <FieldLabel>{t("service")}</FieldLabel>
               <Input {...field} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -54,7 +50,7 @@ export default function LieuCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Médecin</FieldLabel>
+              <FieldLabel>{t("doctor")}</FieldLabel>
               <Input {...field} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -68,8 +64,7 @@ export default function LieuCard({ form }: any) {
           render={({ field, fieldState }) => (
             <Field className="col-span-2" data-invalid={fieldState.invalid}>
               <FieldLabel>
-                Date des soins
-                <Required />
+                {t("careDate")} <Required />
               </FieldLabel>
               <Input type="date" {...field} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}

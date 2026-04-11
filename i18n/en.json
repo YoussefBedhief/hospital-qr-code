@@ -1,0 +1,103 @@
+{
+  "form": {
+    "submit": "Submit",
+    "qr": {
+      "instruction": "Scan to access the file"
+    }
+  },
+  "dossier": {
+    "title": "Administrative File",
+    "type": {
+      "label": "I am preparing:",
+      "self": "My own file",
+      "minor_or_protected": "Minor / protected patient"
+    },
+    "action": {
+      "label": "Type:",
+      "consultation": "Consultation",
+      "hospitalisation": "Hospitalisation",
+      "urgences": "Emergency"
+    }
+  },
+  "lieu": {
+    "title": "Location and date",
+    "establishment": "Establishment:",
+    "service": "Service",
+    "doctor": "Doctor",
+    "careDate": "Date of care"
+  },
+  "identite": {
+    "title": "Patient identity and contact details",
+    "lastName": "Last name",
+    "firstName": "First name",
+    "birthDate": "Date of birth",
+    "gender": {
+      "label": "Gender",
+      "male": "Male",
+      "female": "Female"
+    },
+    "birthCountry": "Country of birth",
+    "birthCity": "City of birth",
+    "cin": "ID number",
+    "cinFile": "ID document",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Main address"
+  },
+  "securite": {
+    "title": "Social security coverage",
+    "number": "Social security number",
+    "file": "Supporting document"
+  },
+  "assurance": {
+    "title": "CNAM / Complementary health insurance",
+    "coverageType": {
+      "label": "Coverage type",
+      "cnam_and_complementary": "CNAM + Complementary insurance",
+      "cnam_only": "CNAM only",
+      "no_coverage": "No coverage (out of pocket)",
+      "other": "Other coverage (military, etc.)"
+    }
+  },
+  "dossier_detail": {
+    "not_found": "Form not found",
+    "header": { "title": "Patient file" },
+    "admin": {
+      "title": "Administrative information",
+      "dossierType": "File type",
+      "dossierAction": "Action"
+    },
+    "lieu": {
+      "title": "Location and care",
+      "establishment": "Establishment",
+      "service": "Service",
+      "doctor": "Doctor",
+      "careDate": "Date of care"
+    },
+    "identite": {
+      "title": "Patient identity",
+      "lastName": "Last name",
+      "firstName": "First name",
+      "birthDate": "Date of birth",
+      "gender": "Gender",
+      "birthCountry": "Country",
+      "cin": "ID number",
+      "birthCity": "City",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address"
+    },
+    "securite": {
+      "title": "Social security",
+      "number": "Number"
+    },
+    "assurance": {
+      "title": "Health coverage",
+      "coverageType": "Coverage type"
+    },
+    "cnam_and_complementary": "CNAM + Complementary insurance",
+    "cnam_only": "CNAM only",
+    "no_coverage": "No coverage (out of pocket)",
+    "other": "Other coverage (military, etc.)"
+  }
+}
