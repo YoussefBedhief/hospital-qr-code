@@ -5,6 +5,7 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Controller } from "react-hook-form";
+import Required from "./Required";
 
 export default function IdentiteCard({ form }: any) {
   return (
@@ -20,7 +21,10 @@ export default function IdentiteCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Nom</FieldLabel>
+              <FieldLabel>
+                Nom
+                <Required />
+              </FieldLabel>
               <Input {...field} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -33,7 +37,10 @@ export default function IdentiteCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Prénom</FieldLabel>
+              <FieldLabel>
+                Prénom
+                <Required />
+              </FieldLabel>
               <Input {...field} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -46,7 +53,10 @@ export default function IdentiteCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Date de naissance</FieldLabel>
+              <FieldLabel>
+                Date de naissance
+                <Required />
+              </FieldLabel>
               <Input type="date" {...field} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -59,7 +69,10 @@ export default function IdentiteCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Sexe</FieldLabel>
+              <FieldLabel>
+                Sexe
+                <Required />
+              </FieldLabel>
 
               <RadioGroup
                 onValueChange={field.onChange}
@@ -88,7 +101,10 @@ export default function IdentiteCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Pays de naissance</FieldLabel>
+              <FieldLabel>
+                Pays de naissance
+                <Required />
+              </FieldLabel>
               <Input {...field} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -101,7 +117,10 @@ export default function IdentiteCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Ville de naissance</FieldLabel>
+              <FieldLabel>
+                Ville de naissance
+                <Required />
+              </FieldLabel>
               <Input {...field} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -114,7 +133,10 @@ export default function IdentiteCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>CIN</FieldLabel>
+              <FieldLabel>
+                CIN
+                <Required />
+              </FieldLabel>
 
               <Input
                 type="text"
@@ -154,7 +176,10 @@ export default function IdentiteCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Téléphone</FieldLabel>
+              <FieldLabel>
+                Téléphone
+                <Required />
+              </FieldLabel>
               <Input {...field} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -180,7 +205,10 @@ export default function IdentiteCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field className="col-span-2" data-invalid={fieldState.invalid}>
-              <FieldLabel>Adresse principale</FieldLabel>
+              <FieldLabel>
+                Adresse principale
+                <Required />
+              </FieldLabel>
               <Input {...field} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>

@@ -45,7 +45,7 @@ export default function FormContainer() {
   const qrValue = createdId
     ? `${window.location.origin}/dossier/${createdId}`
     : "";
-  console.log({ qrValue, createdId });
+
   return (
     <div className="space-y-6">
       {!createdId && (

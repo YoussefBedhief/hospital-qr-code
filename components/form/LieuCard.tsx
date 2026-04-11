@@ -4,6 +4,7 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 
 import { Input } from "@/components/ui/input";
 import { Controller } from "react-hook-form";
+import Required from "./Required";
 
 export default function LieuCard({ form }: any) {
   return (
@@ -19,7 +20,10 @@ export default function LieuCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field className="col-span-2" data-invalid={fieldState.invalid}>
-              <FieldLabel>Établissement</FieldLabel>
+              <FieldLabel>
+                Établissement:
+                <Required />
+              </FieldLabel>
               <Input
                 {...field}
                 defaultValue={"CHU LA RABTA"}
@@ -63,7 +67,10 @@ export default function LieuCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field className="col-span-2" data-invalid={fieldState.invalid}>
-              <FieldLabel>Date des soins</FieldLabel>
+              <FieldLabel>
+                Date des soins
+                <Required />
+              </FieldLabel>
               <Input type="date" {...field} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>

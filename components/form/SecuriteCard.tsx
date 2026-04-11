@@ -4,6 +4,7 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 
 import { Input } from "@/components/ui/input";
 import { Controller } from "react-hook-form";
+import Required from "./Required";
 
 export default function SecuriteCard({ form }: any) {
   return (
@@ -19,7 +20,10 @@ export default function SecuriteCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Numéro de sécurité sociale</FieldLabel>
+              <FieldLabel>
+                Numéro de sécurité sociale
+                <Required />
+              </FieldLabel>
               <Input {...field} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>

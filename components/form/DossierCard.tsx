@@ -4,6 +4,7 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Controller } from "react-hook-form";
+import Required from "./Required";
 
 export default function DossierCard({ form }: any) {
   return (
@@ -19,7 +20,9 @@ export default function DossierCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Je prépare :</FieldLabel>
+              <FieldLabel>
+                Je prépare :<Required />
+              </FieldLabel>
 
               <RadioGroup onValueChange={field.onChange} value={field.value}>
                 <div className="flex items-center gap-2">
@@ -44,7 +47,9 @@ export default function DossierCard({ form }: any) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Type :</FieldLabel>
+              <FieldLabel>
+                Type :<Required />
+              </FieldLabel>
 
               <RadioGroup onValueChange={field.onChange} value={field.value}>
                 <div className="flex items-center gap-2">
