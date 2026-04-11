@@ -21,13 +21,13 @@ type FormValues = z.infer<typeof formSchema>;
 
 export default function FormContainer() {
   const t = useTranslations("form");
-  const locale = useLocale();
+  const locale = useLocale() as "ar" | "fr" | "en";
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       establishment: "CHU LA RABTA",
-      language: locale,
+      language: locale ? locale : "ar",
     },
   });
 
